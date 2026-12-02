@@ -20,7 +20,7 @@ clean {
 
 // Nutzt npm ci, sobald package-lock.json eingecheckt wurde; sonst npm install.
 tasks.register("npmDependencies", NpmTask) {
-    group = "MyTasks"
+    group = "my tasks"
     description = "Installs the npm dependencies for the Vite frontend"
 
     dependsOn(npmSetup)
@@ -38,7 +38,7 @@ tasks.register("npmDependencies", NpmTask) {
 }
 
 tasks.register("npmBuild", NpmTask) {
-    group = "MyTasks"
+    group = "my tasks"
     description = "Builds the Vite frontend for production"
 
     dependsOn(npmDependencies)
@@ -51,7 +51,7 @@ tasks.register("npmBuild", NpmTask) {
 }
 
 tasks.register("npmDev", NpmTask) {
-    group = "MyTasks"
+    group = "my tasks"
     description = "Starts the Vite development server"
 
     dependsOn(npmDependencies)

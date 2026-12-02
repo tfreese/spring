@@ -36,7 +36,7 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.register<JavaExec>("runJLamaMain") {
-    group = "myTasks"
+    group = "my tasks"
     description = "Run JLama Demo"
 
     classpath = sourceSets["main"].runtimeClasspath
@@ -46,7 +46,7 @@ tasks.register<JavaExec>("runJLamaMain") {
 }
 
 // tasks.register("runJLamaApi", JavaExec) {
-//     group = "myTasks"
+//     group = "my tasks"
 //     description = "Run JLamaApi Demo"
 //
 //     classpath = sourceSets.main.runtimeClasspath

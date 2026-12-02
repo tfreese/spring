@@ -10,15 +10,11 @@ export default defineConfig({
             '/api': {
                 target: 'http://localhost:8080',
                 changeOrigin: true
+            },
+            '/public': {
+                target: 'http://localhost:8080',
+                changeOrigin: true
             }
-            // ,
-            // '/public-api': {
-            //     // Ziel-Host ohne Pfad; rewrite sorgt dafür, dass
-            //     // /public-api/time > /public/time am Backend wird.
-            //     target: 'http://localhost:8080',
-            //     changeOrigin: true,
-            //     rewrite: (path) => path.replace(/^\/public-api/, '/public')
-            // }
         }
     },
     build: {

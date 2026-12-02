@@ -34,7 +34,7 @@ springBoot {
 }
 
 tasks.register<Exec>("createRsaKeys") {
-    group = "myTasks"
+    group = "my tasks"
     description = "Create RSA Keys"
 
     val certDir = layout.buildDirectory.dir("resources").get().dir("main").dir("certs")
