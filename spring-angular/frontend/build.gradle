@@ -12,10 +12,10 @@ node {
 
 clean {
     delete(".angular")
-    delete(".gradle")
+    // delete(".gradle")
     delete("dist")
     delete("node_modules")
-    delete("package-lock.json")
+    // delete("package-lock.json")
     delete("tsconfig.tsbuildinfo")
 }
 
@@ -62,9 +62,5 @@ tasks.register("npmDev", NpmTask) {
 
 tasks.named("build") {
     dependsOn(tasks.named("npmBuild"))
-}
-
-tasks.named("clean", Delete) {
-    delete("dist", "node_modules")
 }
 
