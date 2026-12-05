@@ -55,7 +55,7 @@ spring:
             api-key: ${AI_API_KEY}
             base-url: ${AI_BASE_URL}
             chat:
-                model: gpt-4o-mini
+                model: nvidia/nemotron-3.5-lightning:free
 
                 # Temperature controls the randomness or "creativity" of the model's response.
                 # Low (0.0 - 0.5): The model sticks to the most statistically likely words, producing deterministic, focused, and reliable output.
@@ -79,46 +79,43 @@ spring:
                 # The maxTokens parameter limits how many tokens (word pieces) the model can generate in its response.
                 #maxTokens: 1024
             embedding:
-                options:
-                    model: text-embedding-3-large
+                model: nvidia/nemotron-3.5-embed-8b:free
 
-                    # Numbers in Embedding-Vector.
-                    # Common: 1024
-                    # Max. 3072
-                    dimensions: 3072
+                # Numbers in Embedding-Vector.
+                # Common: 1024
+                dimensions: 4096
             image:
-                options:
-                    model: gpt-image-1
+                model: gpt-image-1
 
-                    # Output format depends on the Model.
-                    # Default for gpt-image-1: PNG
+                # Output format depends on the Model.
+                # Default for gpt-image-1: PNG
 
-                    # Depends on the Model.
-                    # auto
-                    # 1536x1024
-                    # 1024x1536
-                    # 1024x1024
-                    # 512x512
-                    size: 1024x1024
+                # Depends on the Model.
+                # auto
+                # 1536x1024
+                # 1024x1536
+                # 1024x1024
+                # 512x512
+                size: 1024x1024
 
-                    # Not supported by all Models.
-                    # vivid: hyper-realistic and dramatic images
-                    # natural: more natural and less hyper-realistic images
-                    #style: natural
+                # Not supported by all Models.
+                # vivid: hyper-realistic and dramatic images
+                # natural: more natural and less hyper-realistic images
+                #style: natural
 
-                    # Depends on the Model.
-                    # auto
-                    # low
-                    # medium
-                    # high
-                    # standard
-                    # hd
-                    quality: medium
+                # Depends on the Model.
+                # auto
+                # low
+                # medium
+                # high
+                # standard
+                # hd
+                quality: medium
 
-                    # Not supported by all Models.
-                    # url: The generated image will be accessible via a URL of 60-minute validity.
-                    # b64_json: Receive the image as a Base64-encoded string.
-                    #response-format: b64_json
+                # Not supported by all Models.
+                # url: The generated image will be accessible via a URL of 60-minute validity.
+                # b64_json: Receive the image as a Base64-encoded string.
+                #response-format: b64_json
 
     datasource:
         url: jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE

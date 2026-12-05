@@ -8,12 +8,12 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * @since 17.07.2026
  */
 @SpringBootApplication
-public final class GithubApplication {
+public final class AiApplication {
     static void main(final String[] args) {
-        SpringApplication.run(GithubApplication.class, args);
+        SpringApplication.run(AiApplication.class, args);
     }
 
-    private GithubApplication() {
+    private AiApplication() {
         super();
     }
 }

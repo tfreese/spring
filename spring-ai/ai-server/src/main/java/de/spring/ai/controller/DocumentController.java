@@ -14,6 +14,7 @@ import de.spring.ai.tools.DateTimeTools;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.document.Document;
@@ -75,6 +76,7 @@ public class DocumentController {
 
         this.chatClient = chatClientBuilder
                 .clone()
+                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .defaultAdvisors(SessionAdvisors.builder(sessionService)
                         .compaction(
                                 new TurnCountTrigger(20), // Auslöser: ab 20 Turns
@@ -118,6 +120,7 @@ public class DocumentController {
 
         if (sessionId == null) {
             content = chatClient.prompt()
+                    .advisors(advisor -> advisor.param(SessionMemoryAdvisor.SESSION_ID_CONTEXT_KEY, "1"))
                     .user(prompt)
                     .call()
                     .content();

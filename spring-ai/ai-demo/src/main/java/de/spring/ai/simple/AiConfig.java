@@ -1,7 +1,5 @@
 package de.spring.ai.simple;
 
-import java.util.Map;
-
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.openai.OpenAiChatModel;
@@ -15,11 +13,11 @@ import org.springframework.context.annotation.Configuration;
  * @since 18.07.26
  */
 @Configuration
-public class GitHubConfig {
+public class AiConfig {
     @Bean
-    public ChatClient gitHubChatClient(@Value("${spring.ai.openai.base-url}") final String baseUrl,
-                                       @Value("${spring.ai.openai.api-key}") final String apiKey,
-                                       @Value("${spring.ai.openai.chat.model}") final String model
+    public ChatClient chatClient(@Value("${spring.ai.openai.base-url}") final String baseUrl,
+                                 @Value("${spring.ai.openai.api-key}") final String apiKey,
+                                 @Value("${spring.ai.openai.chat.model}") final String model
     ) {
 
         // Wir umgehen das Autowiring und setzen die nackte Ziel-URL direkt in die API-Klasse.
@@ -27,12 +25,12 @@ public class GitHubConfig {
                 .baseUrl(baseUrl) // spring-ai hängt hier automatisch ein '/v1' an die base-url an.
                 .apiKey(apiKey)
                 .model(model)
-                .customHeaders(
-                        // Hier zwingend die von GitHub verlangten Header injizieren.
-                        Map.of(
-                                "X-GitHub-Api-Version", "2026-03-10",
-                                "Accept", "application/vnd.github+json"
-                        ))
+                // .customHeaders(
+                //         // Hier zwingend die von GitHub verlangten Header injizieren.
+                //         Map.of(
+                //                 "X-GitHub-Api-Version", "2026-03-10",
+                //                 "Accept", "application/vnd.github+json"
+                //         ))
                 .build();
 
         final OpenAiChatModel chatModel = OpenAiChatModel.builder()
@@ -40,7 +38,7 @@ public class GitHubConfig {
                 .build();
 
         return ChatClient.builder(chatModel)
-                .defaultSystem("Du bist ein hilfreicher Assistent auf GitHub.")
+                .defaultSystem("Du bist ein hilfreicher AI Assistent.")
                 .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
     }

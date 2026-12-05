@@ -35,11 +35,11 @@ spring:
             base-url: ${AI_BASE_URL}
 
             chat:
-                model: openai/gpt-4o
+                model: nvidia/nemotron-3.5-lightning:free
 
-                headers:
-                    X-GitHub-Api-Version: 2026-03-10
-                    Accept: application/vnd.github+json
+                #headers:
+                #    X-GitHub-Api-Version: 2026-03-10
+                #    Accept: application/vnd.github+json
 
                 # Temperature controls the randomness or "creativity" of the model's response.
                 # Low (0.0 - 0.5): The model sticks to the most statistically likely words, producing deterministic, focused, and reliable output.

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 17.07.2026
  */
 @RestController
-public class GithubController {
+public class AiController {
     // private static final Logger LOGGER = LoggerFactory.getLogger(GithubController.class);
 
     private final ChatClient chatClient;
@@ -25,13 +25,13 @@ public class GithubController {
     //             .defaultAdvisors(new SimpleLoggerAdvisor())
     //             .build();
     // }
-    public GithubController(final ChatClient gitHubChatClient) {
+    public AiController(final ChatClient chatClient) {
         super();
 
-        this.chatClient = Objects.requireNonNull(gitHubChatClient, "chatClient required");
+        this.chatClient = Objects.requireNonNull(chatClient, "chatClient required");
     }
 
-    @GetMapping("/github")
+    @GetMapping("/chat")
     public String generate(@RequestParam(value = "message", defaultValue = "Erzähle mir einen kurzen Entwickler-Witz.") final String message) {
         return chatClient.prompt()
                 // .options(OpenAiChatOptions.builder().model("openai/gpt-4o"))
