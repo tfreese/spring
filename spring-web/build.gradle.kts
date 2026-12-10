@@ -45,14 +45,26 @@ dependencies {
     implementation("software.xdev:chartjs-java-model")
 
     implementation("org.springframework.boot:spring-boot-starter-opentelemetry")
-    // Logging-EndPoint
-    implementation("io.opentelemetry:opentelemetry-exporter-logging-otlp")
-    // Eigener EndPoint
+
+    // Logging-EndPoint: OtlpJsonLoggingMetricExporter, OtlpJsonLoggingSpanExporter
+    // implementation("io.opentelemetry:opentelemetry-exporter-logging-otlp")
+
+    // Eigener EndPoint, nicht für den produktiven Einsatz gedacht, sondern nur für die lokale Entwicklung.
     implementation("io.opentelemetry.proto:opentelemetry-proto")
+
+    // Offizieller OTLP-Exporter, der die Metriken und Traces an den EndPoint /v1/metrics bzw. /v1/traces exportiert.
+    // implementation("io.opentelemetry:opentelemetry-exporter-otlp")
 
     // runtimeOnly("org.springframework.boot:spring-boot-devtools")
     runtimeOnly("org.springframework.boot:spring-boot-starter-actuator")
     runtimeOnly("org.springframework.boot:spring-boot-starter-log4j2")
+
+    // Avoid WELD-Warnings:
+    // WELD-000119: Not generating any bean definitions from org.primefaces.extensions.component.gchart.model.DefaultGChartModel because of underlying class loading error
+    // runtimeOnly("com.google.code.gson:gson")
+    // implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    // implementation("org.springframework.boot:spring-boot-starter-validation")
+    // implementation("com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer")
 
     // Nur fuer lokale Entwicklung (nicht im produktiven Fat-Jar enthalten):
     // automatischer Neustart bei Java-Aenderungen + LiveReload-Browser-Refresh.

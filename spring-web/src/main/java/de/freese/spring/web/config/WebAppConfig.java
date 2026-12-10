@@ -1,10 +1,8 @@
-package de.freese.spring.web;
+package de.freese.spring.web.config;
 
 import java.security.SecureRandom;
 import java.util.Random;
 
-import io.opentelemetry.exporter.logging.otlp.OtlpJsonLoggingSpanExporter;
-import io.opentelemetry.sdk.trace.export.SpanExporter;
 import org.apache.catalina.Context;
 import org.apache.catalina.startup.Tomcat;
 import org.apache.tomcat.util.descriptor.web.ContextEnvironment;
@@ -57,14 +55,6 @@ public class WebAppConfig implements WebMvcConfigurer {
     //
     //     return servletRegistrationBean;
     // }
-
-    /**
-     * Schreibt je ResourceSpans eine JSON-Zeile ins Log.
-     */
-    @Bean
-    SpanExporter loggingSpanExporter() {
-        return OtlpJsonLoggingSpanExporter.create();
-    }
 
     // /**
     //  * FacesServlet wird von JoinFaces automatisch registriert und gemappt - keine manuelle Registrierung nötig.

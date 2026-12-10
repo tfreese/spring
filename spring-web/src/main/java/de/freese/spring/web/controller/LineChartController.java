@@ -1,4 +1,4 @@
-package de.freese.spring.web.chart;
+package de.freese.spring.web.controller;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -30,6 +30,8 @@ import software.xdev.chartjs.model.options.scale.cartesian.AbstractCartesianScal
 import software.xdev.chartjs.model.options.scale.cartesian.linear.LinearScaleOptions;
 import software.xdev.chartjs.model.options.scale.cartesian.time.TimeScaleOptions;
 import software.xdev.chartjs.model.options.scale.cartesian.time.TimeScaleTickOptions;
+
+import de.freese.spring.web.chart.DataService;
 
 /**
  * @author Thomas Freese

@@ -1,4 +1,4 @@
-package de.freese.spring.web.chart;
+package de.freese.spring.web.controller;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -15,6 +15,8 @@ import jakarta.faces.view.ViewScoped;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
+
+import de.freese.spring.web.chart.DataService;
 
 /**
  * @author Thomas Freese
