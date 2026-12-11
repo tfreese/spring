@@ -28,8 +28,6 @@ spring:
                 enabled: false
             slack:
             enabled: false
-    application:
-        name: cloud-admin-server
     jmx:
         enabled: false
 
