@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import de.freese.spring.thymeleaf.ThymeleafController;
 import de.freese.spring.thymeleaf.model.Person;
-import de.freese.spring.thymeleaf.model.PersonForm;
 import de.freese.spring.thymeleaf.service.PersonService;
 
 /**
@@ -37,9 +36,9 @@ public class PersonThymeleafController {
     }
 
     @PostMapping("/web/person/personAdd")
-    public String savePerson(final Model model, @ModelAttribute("personForm") final PersonForm personForm) {
-        final String firstName = personForm.getFirstName();
-        final String lastName = personForm.getLastName();
+    public String savePerson(final Model model, @ModelAttribute("personForm") final Person person) {
+        final String firstName = person.getFirstName();
+        final String lastName = person.getLastName();
 
         try {
             final Person newPerson = new Person(firstName, lastName);
@@ -57,8 +56,8 @@ public class PersonThymeleafController {
 
     @GetMapping("/web/person/personAdd")
     public String showAddPersonPage(final Model model) {
-        final PersonForm personForm = new PersonForm();
-        model.addAttribute("personForm", personForm);
+        final Person person = new Person();
+        model.addAttribute("personForm", person);
 
         return "/person/personAdd";
     }

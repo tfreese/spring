@@ -110,7 +110,7 @@ public class RestControllerExceptionHandler extends ResponseEntityExceptionHandl
         super();
     }
 
-    protected ResponseEntity<Object> buildResponseEntity(final Throwable ex, final WebRequest request, final String title, final HttpStatus httpStatus) {
+    protected ResponseEntity<ProblemDetail> buildResponseEntity(final Throwable ex, final WebRequest request, final String title, final HttpStatus httpStatus) {
         logger.error(ex.getLocalizedMessage());
 
         final ProblemDetail problemDetail = ProblemDetail.forStatus(httpStatus);
@@ -123,7 +123,7 @@ public class RestControllerExceptionHandler extends ResponseEntityExceptionHandl
     }
 
     @ExceptionHandler(value = AccessDeniedException.class)
-    protected ResponseEntity<Object> handleAccessDeniedException(final AccessDeniedException ex, final WebRequest request) {
+    protected ResponseEntity<ProblemDetail> handleAccessDeniedException(final AccessDeniedException ex, final WebRequest request) {
         return buildResponseEntity(ex, request, "Access Denied", HttpStatus.FORBIDDEN);
     }
 
@@ -131,19 +131,19 @@ public class RestControllerExceptionHandler extends ResponseEntityExceptionHandl
      * Handles jakarta.validation.ConstraintViolationException. Thrown when @Validated fails.
      */
     @ExceptionHandler(ConstraintViolationException.class)
-    protected ResponseEntity<Object> handleConstraintViolation(final ConstraintViolationException ex, final WebRequest request) {
+    protected ResponseEntity<ProblemDetail> handleConstraintViolation(final ConstraintViolationException ex, final WebRequest request) {
         final String message = ex.getConstraintViolations().stream().map(ConstraintViolation::toString).collect(Collectors.joining(","));
 
         return buildResponseEntity(ex, request, message, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(Throwable.class)
-    protected ResponseEntity<Object> handleGenericException(final Throwable ex, final WebRequest request) {
-        ResponseEntity<Object> responseEntity = null;
+    protected ResponseEntity<ProblemDetail> handleGenericException(final Throwable ex, final WebRequest request) {
+        ResponseEntity<ProblemDetail> responseEntity = null;
 
         try {
             if (ex instanceof final Exception e) {
-                responseEntity = handleException(e, request);
+                responseEntity = (ResponseEntity) handleException(e, request);
             }
         }
         catch (Exception _) {
@@ -158,7 +158,7 @@ public class RestControllerExceptionHandler extends ResponseEntityExceptionHandl
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    protected ResponseEntity<Object> handleMethodArgumentTypeMismatch(final MethodArgumentTypeMismatchException ex, final WebRequest request) {
+    protected ResponseEntity<ProblemDetail> handleMethodArgumentTypeMismatch(final MethodArgumentTypeMismatchException ex, final WebRequest request) {
         final String message = "The parameter '%s' of value '%s' could not be converted to type '%s'".formatted(
                 ex.getName(),
                 ex.getValue(),
