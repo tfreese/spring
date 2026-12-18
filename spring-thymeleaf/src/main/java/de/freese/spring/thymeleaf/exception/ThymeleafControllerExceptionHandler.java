@@ -24,18 +24,18 @@ import de.freese.spring.thymeleaf.ThymeleafController;
 // @RestControllerAdvice
 public class ThymeleafControllerExceptionHandler {
     private final String errorPage;
-    private final RestControllerExceptionHandler exceptionHandler;
+    private final GlobalExceptionHandler exceptionHandler;
 
-    public ThymeleafControllerExceptionHandler(final RestControllerExceptionHandler exceptionHandler, @Value("${server.error.path:${error.path:/error}}") final String errorPage) {
+    public ThymeleafControllerExceptionHandler(final GlobalExceptionHandler exceptionHandler, @Value("${server.error.path:${error.path:/error}}") final String errorPage) {
         super();
 
         this.exceptionHandler = Objects.requireNonNull(exceptionHandler, "exceptionHandler required");
         this.errorPage = errorPage;
     }
 
-    @ExceptionHandler(value = AccessDeniedException.class)
-    protected String handleAccessDeniedException(final Model model, final AccessDeniedException ex, final WebRequest request) {
-        final ResponseEntity<ProblemDetail> responseEntity = exceptionHandler.handleAccessDeniedException(ex, request);
+    @ExceptionHandler(Throwable.class)
+    protected String handle(final Model model, final Exception ex, final WebRequest request) {
+        final ResponseEntity<ProblemDetail> responseEntity = exceptionHandler.handle(ex, request);
 
         model.addAttribute("apiError", responseEntity.getBody());
 
@@ -67,18 +67,18 @@ public class ThymeleafControllerExceptionHandler {
     // return errorPage;
     // }
 
-    @ExceptionHandler(ConstraintViolationException.class)
-    protected String handleConstraintViolation(final Model model, final ConstraintViolationException ex, final WebRequest request) {
-        final ResponseEntity<ProblemDetail> responseEntity = exceptionHandler.handleConstraintViolation(ex, request);
+    @ExceptionHandler(value = AccessDeniedException.class)
+    protected String handleAccessDeniedException(final Model model, final AccessDeniedException ex, final WebRequest request) {
+        final ResponseEntity<ProblemDetail> responseEntity = exceptionHandler.handleAccessDeniedException(ex, request);
 
         model.addAttribute("apiError", responseEntity.getBody());
 
         return errorPage;
     }
 
-    @ExceptionHandler(Throwable.class)
-    protected String handleGenericException(final Model model, final Throwable ex, final WebRequest request) {
-        final ResponseEntity<ProblemDetail> responseEntity = exceptionHandler.handleGenericException(ex, request);
+    @ExceptionHandler(ConstraintViolationException.class)
+    protected String handleConstraintViolation(final Model model, final ConstraintViolationException ex, final WebRequest request) {
+        final ResponseEntity<ProblemDetail> responseEntity = exceptionHandler.handleConstraintViolation(ex, request);
 
         model.addAttribute("apiError", responseEntity.getBody());
 

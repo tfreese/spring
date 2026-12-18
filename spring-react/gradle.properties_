@@ -9,6 +9,20 @@ org.gradle.warning.mode = all
 
 ###################################################################################################
 # https://react.dev/learn
+#
+# Alle Metadaten und Versionen abrufen
+# curl -s https://registry.npmjs.org/vite
+#
+# Kompakte Version (nur Versionsnummern, ohne README)
+# curl -s -H "Accept: application/vnd.npm.install-v1+json" https://registry.npmjs.org/vite
+#
+# Nur die Versionsnummern auflisten (mit jq)
+# curl -s -H "Accept: application/vnd.npm.install-v1+json" https://registry.npmjs.org/vite | jq -r '.versions | keys[]'
+#
+# Nur die aktuellste Version (latest) abfragen
+# curl -s https://registry.npmjs.org/vite | jq -r '.["dist-tags"].latest'
+# curl -s -H "Accept: application/vnd.npm.install-v1+json" https://registry.npmjs.org/vite | jq -r '.["dist-tags"].latest'
+
 
 # Updates in package.json.
 # Suchen in https://www.npmjs.com/package:
@@ -23,6 +37,7 @@ org.gradle.warning.mode = all
 # @types/react-dom
 # @types/react-dom
 
+###################################################################################################
 # https://nodejs.org/dist/index.json
 #G:A org.nodejs:node:26.11.1
 version_node = 26.11.1

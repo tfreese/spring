@@ -43,11 +43,11 @@ class TestTextSplitter {
     @BeforeAll
     static void beforeAll() throws IOException {
         final List<String> locationPatterns = new ArrayList<>();
-        locationPatterns.add("classpath*:doc-input/**/*.pdf");
+        locationPatterns.add("classpath*:doc-input/**/*.txt");
 
         final PathMatchingResourcePatternResolver resourcePatternResolver = new PathMatchingResourcePatternResolver();
 
-        for (String locationPattern : locationPatterns) {
+        for (final String locationPattern : locationPatterns) {
             RESOURCES.addAll(Arrays.asList(resourcePatternResolver.getResources(locationPattern)));
         }
 
@@ -60,7 +60,7 @@ class TestTextSplitter {
 
         final List<Document> documents = createDocuments(RESOURCES, textSplitter);
 
-        for (Document document : documents) {
+        for (final Document document : documents) {
             final String text = document.getText();
             assertNotNull(text);
 
@@ -94,7 +94,7 @@ class TestTextSplitter {
 
         int maxLength = 0;
 
-        for (Document document : documents) {
+        for (final Document document : documents) {
             assertNotNull(document);
 
             final String text = document.getText();

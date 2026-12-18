@@ -133,7 +133,7 @@ public class DocumentController {
                     .content();
         }
 
-        final Duration duration = Duration.between(start, LocalDateTime.now(ZoneId.systemDefault()));
+        // final Duration duration = Duration.between(start, LocalDateTime.now(ZoneId.systemDefault()));
         // final String durationString = "%02d:%02d.%03d".formatted(duration.toMinutes(), duration.toSecondsPart(), duration.toMillisPart());
 
         if (content != null) {

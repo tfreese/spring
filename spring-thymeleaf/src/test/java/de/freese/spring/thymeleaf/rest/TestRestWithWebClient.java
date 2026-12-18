@@ -133,7 +133,7 @@ class TestRestWithWebClient extends AbstractRestTestCase {
                 .filter(ExchangeFilterFunctions.basicAuthentication("user", "pw"))
                 .build()
                 .post()
-                .uri("/rest/person/personList")
+                .uri("/rest/person/personAdd")
                 .contentType(MediaType.APPLICATION_JSON)
                 //.body(Mono.just(newPerson), Person.class)
                 // ist das gleiche wie '.body(BodyInserters.fromObject(newPerson))'
@@ -147,7 +147,7 @@ class TestRestWithWebClient extends AbstractRestTestCase {
         // assertEquals(HttpStatus.FORBIDDEN.value(), responseEntity.getStatusCode());
         // assertEquals(HttpStatus.METHOD_NOT_ALLOWED, responseEntity.getStatusCode());
         assertNotNull(responseEntity);
-        assertEquals(HttpStatus.UNAUTHORIZED, responseEntity.getStatusCode());
+        assertEquals(HttpStatus.FORBIDDEN, responseEntity.getStatusCode());
     }
 
     @Override

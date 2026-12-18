@@ -89,7 +89,7 @@ class TestWebApp {
                 .andExpect(status().isOk()).andExpect(authenticated().withUsername("user"));
 
         mockMvc.perform(get("/web/person/personList").header("my-token", "invalid"))
-                .andExpect(status().isOk()).andExpect(authenticated().withUsername("invalid"));
+                .andExpect(status().isForbidden()).andExpect(authenticated().withUsername("invalid"));
     }
 
     @Test

@@ -113,7 +113,7 @@ public class AiChatMemoryController {
         return new MessageResponse(currentSessionId, prompt, durationString, content);
     }
 
-    @DeleteMapping("/history/delete/{id}")
+    @DeleteMapping("/history/delete/{sessionId}")
     public void deleteHistory(@PathVariable final String sessionId) {
         sessionService.delete(sessionId);
     }

@@ -3,6 +3,7 @@ package de.freese.spring.data.jpa.exception;
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /**
  * @author Thomas Freese
@@ -49,20 +51,20 @@ public class GlobalExceptionHandler {
                 request);
     }
 
-    // @ExceptionHandler(AccessDeniedException.class)
+    // @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
     // public ResponseEntity<ProblemDetail> handleAccessDeniedException(final AccessDeniedException ex, final WebRequest request) {
     //     LOGGER.error(ex.getMessage(), ex);
     //
     //     return buildResponseEntity(
-    //             HttpStatus.NOT_FOUND,
+    //             HttpStatus.FORBIDDEN,
     //             URI.create("/problems/security-error"),
     //             "Access denied",
     //             ex.getMessage(),
     //             null,
     //             request);
     // }
-    //
-    // @ExceptionHandler(AuthenticationException.class)
+
+    // @ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
     // public ResponseEntity<ProblemDetail> handleAuthenticationException(final AuthenticationException ex, final WebRequest request) {
     //     LOGGER.error(ex.getMessage(), ex);
     //
@@ -123,6 +125,23 @@ public class GlobalExceptionHandler {
                 "Validation failed",
                 "Input validation failed",
                 errors,
+                request);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    protected ResponseEntity<ProblemDetail> handleMethodArgumentTypeMismatch(final MethodArgumentTypeMismatchException ex, final WebRequest request) {
+        final String message = "The parameter '%s' of value '%s' could not be converted to type '%s'".formatted(
+                ex.getName(),
+                ex.getValue(),
+                Optional.ofNullable(ex.getRequiredType()).map(Class::getSimpleName).orElse("unknown")
+        );
+
+        return buildResponseEntity(
+                HttpStatus.BAD_REQUEST,
+                URI.create("/problems/validation-error"),
+                "Method argument type mismatch",
+                message,
+                null,
                 request);
     }
 
